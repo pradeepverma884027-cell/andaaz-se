@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andaaz Se · Recipe from your family's cooking video</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--amber:#d97706;--amberbg:#fffbeb;--bg:#f8fafc}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:18px 28px;display:flex;align-items:center;gap:14px}
+header h1{margin:0;font-size:24px}header span{color:#cbd5e1;font-size:14px}.mode{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:99px;background:#334155}
+main{max-width:1200px;margin:0 auto;padding:24px}
+.drop{border:2px dashed #cbd5e1;border-radius:14px;background:#fff;padding:48px;text-align:center;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--amber);background:var(--amberbg)}.drop h2{margin:0 0 6px}.drop p{color:var(--muted);margin:4px 0}
+.tips{font-size:13px;color:var(--muted);margin-top:14px}
+.progress{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;max-width:560px;margin:30px auto}
+.stage{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--muted)}.stage.done{color:var(--ink)}.stage.active{color:var(--amber);font-weight:600}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;flex:none}.done .dot{background:#16a34a;border-color:#16a34a}.active .dot{border-color:var(--amber);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:14px;border-radius:10px;margin-top:12px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.left{position:sticky;top:16px}video{width:100%;border-radius:12px;background:#000}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 4px}.card h3{margin:0 0 12px;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:600}
+.said{font-style:italic;color:#475569}.en{display:block;font-size:12px;color:var(--muted);font-style:normal}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;font-weight:600;white-space:nowrap;margin:2px 2px 0 0}
+.spoken{background:#dcfce7;color:#166534}.estimate{background:#fef3c7;color:#92400e}.visual{background:#fef3c7;color:#92400e}.both{background:#dbeafe;color:#1e40af}
+.c-high{background:#f1f5f9;color:#334155}.c-medium{background:#f1f5f9;color:#334155}.c-low{background:#fee2e2;color:#991b1b}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ts{border:0;background:var(--amberbg);color:var(--amber);font-weight:700;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:12px}
+.ts:hover{background:#fde68a}
+.cue{margin-top:8px;background:var(--bg);border-left:3px solid var(--amber);padding:8px 10px;border-radius:0 8px 8px 0;font-size:13px}
+.frames{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.frames img{width:130px;height:82px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.safety{margin-top:6px;font-size:13px;color:#9a3412}
+.warn{background:var(--amberbg);border:1px solid #fde68a;padding:10px 12px;border-radius:10px;font-size:13px;margin-bottom:6px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}button.b{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}button.b.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hidden{display:none}
+@media print{header,.left,.btns,.frames{display:none}.split{display:block}}
+</style>
+</head>
+<body>
+<header><h1>Andaaz Se</h1><span>"thoda sa" → exact recipe, from your family's cooking video</span><div class="mode" id="mode"></div></header>
+<main>
+  <section id="upload">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+      <h2>Drop a cooking video here</h2>
+      <p>or click to choose · MP4 / MOV / WebM · up to 5 min, 100 MB</p>
+      <p>Hindi, Hinglish or English</p>
+      <div class="tips">Tips: good light, keep the pan in frame, and say things out loud ("thoda sa ghee", "jab tak rang badle").<br>Only upload videos you have permission to share. Files are deleted after 7 days.</div>
+    </label>
+  </section>
+  <section id="progress" class="progress hidden">
+    <h3 style="margin-top:0" id="pname">Processing…</h3>
+    <div id="stages"></div>
+    <div id="perr" class="err hidden"></div>
+    <div class="btns"><button class="b hidden" id="retry" onclick="reset()">Try another video</button></div>
+  </section>
+  <section id="result" class="hidden">
+    <div class="split">
+      <div class="left">
+        <video id="vid" controls playsinline></video>
+        <div class="btns">
+          <button class="b p" onclick="exportMd()">Download Markdown</button>
+          <button class="b" onclick="window.print()">Print / PDF</button>
+          <button class="b" onclick="reset()">New video</button>
+        </div>
+      </div>
+      <div id="recipe"></div>
+    </div>
+  </section>
+</main>
+<script>
+const STAGES=[["uploaded","Uploading video"],["transcribing","Transcribing speech on your computer (Hindi / English)"],["analyzing","Finding vague cues & extracting frames"],["compiling","Compiling your recipe"],["ready","Recipe ready"]];
+const $=id=>document.getElementById(id);let job=null,timer=null;
+fetch('/api/health').then(r=>r.json()).then(h=>$('mode').textContent=h.mode==='local'?'Runs on your computer · no cloud':'Demo mode');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>{t=Math.round(t||0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const drop=$('drop');
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>{if(ev.dataTransfer.files[0])upload(ev.dataTransfer.files[0])});
+$('file').addEventListener('change',ev=>{if(ev.target.files[0])upload(ev.target.files[0])});
+function showStages(status,err){
+  const idx=STAGES.findIndex(s=>s[0]===status);
+  $('stages').innerHTML=STAGES.map((s,i)=>`<div class="stage ${i<idx||status==='ready'?'done':i===idx?'active':''}"><div class="dot"></div>${s[1]}</div>`).join('');
+}
+async function upload(f){
+  if(f.size>100*1024*1024){alert('Video is larger than 100 MB.');return}
+  $('upload').classList.add('hidden');$('progress').classList.remove('hidden');$('pname').textContent=f.name;
+  $('perr').classList.add('hidden');$('retry').classList.add('hidden');showStages('uploaded');
+  const fd=new FormData();fd.append('file',f);
+  const r=await fetch('/api/jobs',{method:'POST',body:fd});
+  if(!r.ok){fail((await r.json()).detail||'Upload failed');return}
+  const {id}=await r.json();history.replaceState(null,'','#'+id);poll(id);
+}
+function fail(msg){$('perr').textContent=msg;$('perr').classList.remove('hidden');$('retry').classList.remove('hidden');$('stages').querySelectorAll('.active').forEach(e=>e.classList.remove('active'))}
+async function poll(id){
+  clearTimeout(timer);
+  const r=await fetch('/api/jobs/'+id);if(!r.ok){fail('Job not found');return}
+  job=await r.json();
+  if(job.status==='failed'){showStages('compiling');fail(job.error||'Something went wrong');return}
+  if(job.status==='ready'){render();return}
+  showStages(job.status);timer=setTimeout(()=>poll(id),1500);
+}
+function seek(t){const v=$('vid');v.currentTime=t;v.play();v.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const src=s=>`<span class="badge ${s}">${s==='spoken'?'Spoken':s==='visual'?'Estimated from video':s==='estimate'?'Typical estimate':'Spoken + seen'}</span>`;
+const conf=c=>`<span class="badge c-${c}">${c} confidence</span>`;
+function render(){
+  const R=job.recipe;$('upload').classList.add('hidden');$('progress').classList.add('hidden');$('result').classList.remove('hidden');
+  $('vid').src=job.video;
+  const fr=k=>`/media/${job.id}/${k}`;
+  $('recipe').innerHTML=`
+  <div class="card"><h2>${esc(R.title)}</h2><div class="meta">${fmt(R.duration_sec)} video · ${esc((R.detected_languages||[]).join(', '))} · ${R.ingredients.length} ingredients · ${R.steps.length} steps</div>
+  ${(R.warnings||[]).map(w=>`<div class="warn" style="margin-top:10px">${esc(w)}</div>`).join('')}</div>
+  <div class="card"><h3>Ingredients</h3><table><tr><th>Item</th><th>Amount</th><th>What the cook said</th><th></th></tr>
+  ${R.ingredients.map(i=>`<tr><td><b>${esc(i.item)}</b></td><td>${esc(i.estimated_amount)}</td><td class="said">"${esc(i.spoken_phrase)}"<span class="en">${esc(i.spoken_phrase_en)}</span></td>
+  <td>${src(i.source)}${i.confidence==='low'?conf('low'):''}<br><button class="ts" onclick="seek(${i.timestamp_sec})">▶ ${fmt(i.timestamp_sec)}</button></td></tr>`).join('')}</table></div>
+  <div class="card"><h3>Steps</h3>${R.steps.map(s=>`<div class="step"><div class="num">${s.step_number}</div><div style="flex:1">
+  <div><button class="ts" onclick="seek(${s.timestamp_sec})">▶ ${fmt(s.timestamp_sec)}</button> ${src(s.source)} ${conf(s.confidence)}</div>
+  <div style="margin-top:6px">${esc(s.instruction)}</div>
+  ${s.spoken_cue?`<div class="cue"><span class="said">"${esc(s.spoken_cue)}"</span><span class="en">${esc(s.spoken_cue_en)}</span>${s.visual_state?`<div style="margin-top:4px"><b>Looks like:</b> ${esc(s.visual_state)}</div>`:''}</div>`:''}
+  ${s.safety_note?`<div class="safety">⚠ ${esc(s.safety_note)}</div>`:''}
+  ${(s.frame_keys||[]).length?`<div class="frames">${s.frame_keys.map(k=>`<img src="${fr(k)}" alt="Frame at this moment" onclick="seek(${s.timestamp_sec})">`).join('')}</div>`:''}
+  </div></div>`).join('')}</div>`;
+}
+function exportMd(){
+  const R=job.recipe;let md=`# ${R.title}\n\n## Ingredients\n`;
+  R.ingredients.forEach(i=>md+=`- **${i.item}**: ${i.estimated_amount} _(said: "${i.spoken_phrase}")_\n`);
+  md+=`\n## Steps\n`;R.steps.forEach(s=>md+=`${s.step_number}. ${s.instruction}${s.visual_state?` _Looks like: ${s.visual_state}_`:''}${s.safety_note?` ⚠ ${s.safety_note}`:''}\n`);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=R.title.replace(/\W+/g,'_')+'.md';a.click();
+}
+function reset(){clearTimeout(timer);history.replaceState(null,'','#');$('result').classList.add('hidden');$('progress').classList.add('hidden');$('upload').classList.remove('hidden');$('file').value=''}
+if(location.hash.length>1){$('upload').classList.add('hidden');$('progress').classList.remove('hidden');poll(location.hash.slice(1))}
+</script>
+</body>
+</html>
