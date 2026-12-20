@@ -112,5 +112,6 @@ def run(jid, video_path):
         _stage(job, "ready", "Ready")
     except Exception as e:  # noqa
         job["error"] = str(e)
+        job["failed_at"] = job.get("status")
         job["log"].append(traceback.format_exc()[-800:])
         _stage(job, "failed", "Failed")

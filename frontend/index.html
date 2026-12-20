@@ -102,7 +102,7 @@ async function poll(id){
   clearTimeout(timer);
   const r=await fetch('/api/jobs/'+id);if(!r.ok){fail('Job not found');return}
   job=await r.json();
-  if(job.status==='failed'){showStages('compiling');fail(job.error||'Something went wrong');return}
+  if(job.status==='failed'){showStages(job.failed_at||'compiling');fail(job.error||'Something went wrong');return}
   if(job.status==='ready'){render();return}
   showStages(job.status);timer=setTimeout(()=>poll(id),1500);
 }
